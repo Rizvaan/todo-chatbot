@@ -1,55 +1,70 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT
+Version change: 1.0.0 → 2.0.0
+Modified principles: None (new principles created)
+Added sections: Technology Matrix for Phases I, II, III
+Removed sections: None
+Templates requiring updates:
+  - .specify/templates/plan-template.md ⚠ pending (needs Phase II tech stack refs)
+  - .specify/templates/spec-template.md ⚠ pending (may need tech constraints)
+  - .specify/templates/tasks-template.md ⚠ pending (may need tech-specific tasks)
+  - .specify/templates/commands/sp.constitution.* ⚠ pending (update command description)
+Follow-up TODOs: None
+-->
+
+# Project Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Phase-Based Development
+Development occurs in distinct phases with specific technology constraints. Each phase builds upon the previous one with strict adherence to approved technology stacks. Phase I remains limited to in-memory console applications only; Phase II introduces web technologies with specific stack requirements; Phase III and beyond incorporate advanced cloud infrastructure and AI capabilities.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Technology Stack Compliance
+All implementations must strictly comply with the approved technology matrix for the current phase. Unauthorized technologies are prohibited regardless of perceived benefits. Teams must seek explicit approval before deviating from the defined stack for any phase.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-First (NON-NEGOTIABLE)
+TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Integration Testing
+Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Observability and Versioning
+Text I/O ensures debuggability; Structured logging required; MAJOR.MINOR.BUILD format for versioning; Start simple, YAGNI principles for implementation
 
-### [PRINCIPLE_6_NAME]
+### VI. Phase Isolation
 
 
-[PRINCIPLE__DESCRIPTION]
+Systems must maintain clear separation between phases to prevent premature introduction of advanced technologies. No AI or agent frameworks until Phase III and later.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technology Matrix
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Phase I: In-Memory Console Application
+- Architecture: Console application only
+- Storage: In-memory only
+- UI: Terminal/console interface
+- Network: No networking capabilities
+- Authentication: Not allowed
+- Database: Not allowed
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Phase II: Full-Stack Web Application
+- Backend: Python REST API
+- Database: Neon Serverless PostgreSQL
+- ORM/Data layer: SQLModel or equivalent
+- Frontend: Next.js (React, TypeScript)
+- Authentication: Better Auth (signup/signin)
+- Architecture: Full-stack web application
+- Web frontend: Allowed (first phase with web UI)
+- Authentication: Allowed (first phase with auth)
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Phase III and Later: Advanced Cloud Infrastructure
+- Infrastructure: Advanced cloud infrastructure
+- AI/Agents: AI and agent frameworks
+- Orchestration: Advanced orchestration systems
+- AI/Agent frameworks: Only allowed starting Phase III
+
+## Development Workflow
+All development must adhere to the phase-based constraints outlined above. Code reviews must verify compliance with the technology matrix for the current phase. Premature introduction of technologies from future phases is prohibited.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+Constitution supersedes all other practices; Amendments require documentation, approval, migration plan. All PRs/reviews must verify compliance with current phase technology stack; Complexity must be justified according to the approved technology matrix.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 2.0.0 | **Ratified**: 2025-01-23 | **Last Amended**: 2026-01-23

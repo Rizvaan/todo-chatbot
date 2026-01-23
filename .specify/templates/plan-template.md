@@ -31,7 +31,12 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] Confirm technology stack aligns with current phase (Phase I: console only, Phase II: web stack with Python/Next.js/PostgreSQL, Phase III+: AI/cloud)
+- [ ] Verify no unauthorized technologies from future phases are introduced
+- [ ] Confirm architecture follows phase-appropriate patterns (console → web → cloud/AI)
+- [ ] Validate that authentication is only used in Phase II+
+- [ ] Verify database usage only in Phase II+ (Neon PostgreSQL for Phase II)
+- [ ] Ensure frontend technologies only in Phase II+ (Next.js, React)
 
 ## Project Structure
 

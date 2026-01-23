@@ -62,12 +62,13 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
+- [ ] T004 Setup database schema and migrations framework (Phase II+ only)
+- [ ] T005 [P] Implement authentication/authorization framework (Phase II+ only)
 - [ ] T006 [P] Setup API routing and middleware structure
 - [ ] T007 Create base models/entities that all stories depend on
 - [ ] T008 Configure error handling and logging infrastructure
 - [ ] T009 Setup environment configuration management
+- [ ] T010 Verify compliance with current phase technology stack (Phase I: console only, Phase II: web stack, Phase III+: AI/cloud)
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 

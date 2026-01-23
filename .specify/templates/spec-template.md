@@ -85,10 +85,16 @@
 ### Functional Requirements
 
 - **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
+- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
+
+*Technology compliance requirements:*
+
+- **TC-001**: System MUST comply with current phase technology stack (Phase I: console only, Phase II: Python/Next.js/PostgreSQL, Phase III+: AI/cloud)
+- **TC-002**: System MUST NOT use technologies from unauthorized phases (AI/agents only in Phase III+)
+- **TC-003**: System MUST NOT implement authentication until Phase II+ [NEEDS CLARIFICATION: current phase?]
 
 *Example of marking unclear requirements:*
 
