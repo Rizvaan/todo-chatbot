@@ -34,43 +34,146 @@ class ApiService {
       return await response.json();
     } catch (error) {
       console.error(`API request failed: ${endpoint}`, error);
+      // Provide a more user-friendly error message
+      if (error.name === 'TypeError' && error.message.includes('fetch')) {
+        throw new Error('Network error: Unable to connect to the server. Please make sure the backend server is running on http://localhost:8000/api');
+      }
       throw error;
     }
   }
 
   // Authentication methods
   async register(userData) {
-    return this.request('/auth/register', {
-      method: 'POST',
-      body: JSON.stringify(userData),
-    });
+    try {
+      return this.request('/auth/register', {
+        method: 'POST',
+        body: JSON.stringify(userData),
+      });
+    } catch (error) {
+      if (error.message.includes('fetch')) {
+        throw new Error('Network error: Unable to connect to the server. Please make sure the backend server is running on http://localhost:8000/api');
+      }
+      throw error;
+    }
   }
 
   async login(credentials) {
+    // First, check if the server is reachable before attempting login
+    try {
+      const healthResponse = await fetch(`${this.baseURL.replace('/api', '')}/health`);
+      if (!healthResponse.ok) {
+        console.warn('Health check failed, but continuing with login...');
+      }
+    } catch (healthError) {
+      console.warn('Server health check failed, but continuing with login...');
+    }
+
     // Login doesn't use the generic request method because it doesn't require auth header initially
-    // The backend expects email and password as query parameters
-    const url = `${this.baseURL}/auth/login?email=${encodeURIComponent(credentials.email)}&password=${encodeURIComponent(credentials.password)}`;
+    // Try multiple approaches for maximum compatibility
 
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    });
+    // Approach 1: Query parameters (original approach)
+    try {
+      const url = `${this.baseURL}/auth/login?email=${encodeURIComponent(credentials.email)}&password=${encodeURIComponent(credentials.password)}`;
 
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      throw new Error(errorData.detail || `HTTP error! status: ${response.status}`);
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.detail || `HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      // Store the token for future requests
+      if (data.access_token) {
+        localStorage.setItem('auth_token', data.access_token);
+      }
+
+      return data;
+    } catch (firstError) {
+      console.warn('Query parameter login failed, trying alternative approaches...', firstError);
+
+      // Approach 2: POST body with different content-type
+      try {
+        const response = await fetch(`${this.baseURL}/auth/login`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            email: credentials.email,
+            password: credentials.password
+          }),
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(errorData.detail || `HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        // Store the token for future requests
+        if (data.access_token) {
+          localStorage.setItem('auth_token', data.access_token);
+        }
+
+        return data;
+      } catch (secondError) {
+        // Approach 3: Try with form data (some backends expect this)
+        try {
+          const formData = new URLSearchParams();
+          formData.append('email', credentials.email);
+          formData.append('password', credentials.password);
+
+          const response = await fetch(`${this.baseURL}/auth/login`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: formData.toString(),
+          });
+
+          if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(errorData.detail || `HTTP error! status: ${response.status}`);
+          }
+
+          const data = await response.json();
+
+          // Store the token for future requests
+          if (data.access_token) {
+            localStorage.setItem('auth_token', data.access_token);
+          }
+
+          return data;
+        } catch (thirdError) {
+          console.error('All login approaches failed:', firstError, secondError, thirdError);
+
+          // Provide a comprehensive error message
+          let errorMessage = 'Unable to connect to the authentication server.';
+
+          // Check for specific error types
+          if ((firstError.name === 'TypeError' && firstError.message.includes('fetch')) ||
+              (secondError.name === 'TypeError' && secondError.message.includes('fetch')) ||
+              (thirdError.name === 'TypeError' && thirdError.message.includes('fetch'))) {
+            errorMessage = 'Network error: Unable to connect to the server. Please make sure the backend server is running on http://localhost:8000/api';
+          }
+
+          // Give a more user-friendly error message
+          if (firstError.message.includes('fetch') || secondError.message.includes('fetch') || thirdError.message.includes('fetch')) {
+            throw new Error('❌ Server Connection Error: The backend server is not accessible.\n\n💡 Please follow these steps:\n1. Open a terminal and navigate to the backend folder\n2. Run: "uvicorn main:app --reload --port 8000"\n3. Wait for the server to start completely\n4. Then try logging in again');
+          }
+
+          throw new Error(errorMessage);
+        }
+      }
     }
-
-    const data = await response.json();
-
-    // Store the token for future requests
-    if (data.access_token) {
-      localStorage.setItem('auth_token', data.access_token);
-    }
-
-    return data;
   }
 
   // Todo methods

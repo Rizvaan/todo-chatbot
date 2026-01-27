@@ -12,7 +12,8 @@
     "better-auth": "^0.0.1-beta.14",
     "next": "^16.1.4",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "vercel": "^50.5.0"
   },
   "devDependencies": {
     "eslint": "^8.53.0",

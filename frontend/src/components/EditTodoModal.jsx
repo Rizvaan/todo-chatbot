@@ -47,71 +47,73 @@ const EditTodoModal = ({ todo, onSave, onCancel }) => {
   if (!todo) return null;
 
   return (
-    <div className="modal-overlay" style={{
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      width: '100%',
-      height: '100%',
-      backgroundColor: 'rgba(0, 0, 0, 0.5)',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      zIndex: 1000
-    }}>
-      <div className="modal-content" style={{
-        backgroundColor: 'white',
-        padding: '20px',
-        borderRadius: '8px',
-        width: '90%',
-        maxWidth: '500px',
-        maxHeight: '90vh',
-        overflowY: 'auto'
-      }}>
-        <h3>Edit Todo</h3>
+    <div className="modal-overlay">
+      <div className="modal-content">
+        <div className="flex justify-between items-center mb-4">
+          <h3 className="text-xl font-semibold text-gray-900">Edit Todo</h3>
+          <button
+            onClick={onCancel}
+            className="text-gray-400 hover:text-gray-600 transition-colors"
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label htmlFor="edit-title" className="form-label">Title *</label>
             <input
               type="text"
+              id="edit-title"
               name="title"
               className="form-control"
-              placeholder="Title *"
+              placeholder="Enter task title..."
               value={formData.title}
               onChange={handleChange}
               required
-              style={{ width: '100%', marginBottom: '10px' }}
             />
           </div>
 
-          <div className="form-group">
+          <div>
+            <label htmlFor="edit-dueDateTime" className="form-label">Due Date & Time</label>
             <input
               type="datetime-local"
+              id="edit-dueDateTime"
               name="dueDateTime"
               className="form-control"
               value={formData.dueDateTime}
               onChange={handleChange}
-              style={{ width: '100%', marginBottom: '10px' }}
             />
           </div>
 
-          <div className="form-group">
+          <div>
+            <label htmlFor="edit-description" className="form-label">Description</label>
             <textarea
+              id="edit-description"
               name="description"
               className="form-control"
-              placeholder="Description"
+              placeholder="Enter task description..."
               value={formData.description}
               onChange={handleChange}
               rows="3"
-              style={{ width: '100%', marginBottom: '10px' }}
             />
           </div>
 
-          {error && <div className="error-message" style={{ color: 'red', marginBottom: '10px' }}>{error}</div>}
+          {error && <div className="error-message">{error}</div>}
 
-          <div style={{ display: 'flex', gap: '10px' }}>
-            <button type="submit" className="btn btn-primary">Save</button>
-            <button type="button" className="btn btn-secondary" onClick={onCancel}>Cancel</button>
+          <div className="flex gap-3 pt-4">
+            <button type="submit" className="btn btn-primary flex-1">
+              Save Changes
+            </button>
+            <button
+              type="button"
+              className="btn btn-outline flex-1"
+              onClick={onCancel}
+            >
+              Cancel
+            </button>
           </div>
         </form>
       </div>

@@ -52,22 +52,26 @@ const AddTodoForm = ({ onAddTodo }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className="space-y-4">
       <div className="form-row">
-        <div className="form-group" style={{ flex: 1, marginRight: '10px' }}>
+        <div className="flex-1">
+          <label htmlFor="title" className="form-label">Title *</label>
           <input
             type="text"
+            id="title"
             name="title"
             className="form-control"
-            placeholder="Title *"
+            placeholder="Enter task title..."
             value={formData.title}
             onChange={handleChange}
             required
           />
         </div>
-        <div className="form-group" style={{ flex: 1 }}>
+        <div className="flex-1">
+          <label htmlFor="dueDate" className="form-label">Due Date & Time</label>
           <input
             type="datetime-local"
+            id="dueDate"
             name="dueDate"
             className="form-control"
             value={formData.dueDate}
@@ -76,19 +80,29 @@ const AddTodoForm = ({ onAddTodo }) => {
         </div>
       </div>
 
-      <div className="form-group">
+      <div>
+        <label htmlFor="description" className="form-label">Description</label>
         <textarea
+          id="description"
           name="description"
           className="form-control"
-          placeholder="Description"
+          placeholder="Enter task description..."
           value={formData.description}
           onChange={handleChange}
-          rows="2"
+          rows="3"
         />
       </div>
 
-      {error && <div className="error-message" style={{ color: 'red', marginBottom: '10px' }}>{error}</div>}
-      <button type="submit" className="btn btn-primary">Add Todo</button>
+      {error && <div className="error-message">{error}</div>}
+
+      <div className="flex justify-end">
+        <button type="submit" className="btn btn-primary">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          </svg>
+          Add Todo
+        </button>
+      </div>
     </form>
   );
 };
