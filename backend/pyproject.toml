@@ -1,9 +1,37 @@
 [tool.black]
 line-length = 88
 target-version = ['py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
 
 [tool.isort]
 profile = "black"
+multi_line_output = 3
+known_third_party = ["fastapi", "openai", "python_mcp", "sqlmodel", "uvicorn"]
+known_first_party = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "--verbose --tb=short"
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ['E203', 'W503']
 
 [tool.pylint]
 max-line-length = 88

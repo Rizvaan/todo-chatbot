@@ -31,12 +31,13 @@ export function AuthProvider({ children }) {
       if (data.access_token) {
         // Store user info and token
         const userInfo = {
-          user_id: data.user_id,
-          email: data.email
+          id: data.user_id || data.user?.id || data.user?.user_id, // Handle multiple possible formats
+          email: data.email || data.user?.email,
+          user_id: data.user_id || data.user?.id || data.user?.user_id // Keep for backward compatibility
         };
         localStorage.setItem('user', JSON.stringify(userInfo));
         setUser(userInfo);
-        return { success: true };
+        return { success: true, user: userInfo };
       } else {
         return { success: false, error: 'Login failed - no token received' };
       }

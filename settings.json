@@ -1,16 +1,12 @@
 {
-  "security": {
-    "auth": {
-      "selectedType": "oauth-personal"
-    }
-  }
-  ,
+    // Use the virtual environment
+    "python.pythonPath": "D:/Phase 3 Chatbot/backend/venv/Scripts/python.exe",
 
-  "mcpServers": {
-    "vercel": {
-      "command": "npx",
-      "args": ["mcp-remote", "https://mcp.vercel.com"]
-    }
-  }
+    // Tells Pylance where to look for modules like src.schemas
+    "python.analysis.extraPaths": [
+        "D:/Phase 3 Chatbot/backend/src"
+    ],
+
+    // Optional: improve type inference from libraries
+    "python.analysis.useLibraryCodeForTypes": true
 }
-

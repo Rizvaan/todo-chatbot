@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 # Import routers with relative paths
-from src.api import auth_router, todo_router
+from src.api import auth_router, todo_router, chat_api
 from src.middleware.error_handler import add_logging_middleware, handle_exception
 from src.config import settings
 
@@ -33,6 +33,7 @@ app.add_middleware(
 # Include routers
 app.include_router(auth_router.router, prefix="/api/auth", tags=["auth"])
 app.include_router(todo_router.router, prefix="/api/todos", tags=["todos"])
+app.include_router(chat_api.router, prefix="/api", tags=["chat"])
 
 @app.get("/")
 def read_root():

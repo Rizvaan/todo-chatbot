@@ -2,6 +2,7 @@ from sqlmodel import SQLModel, Field
 from datetime import datetime
 from typing import Optional
 import uuid
+from sqlalchemy import Index
 
 class TodoBase(SQLModel):
     title: str = Field(min_length=1, max_length=255)
@@ -9,6 +10,12 @@ class TodoBase(SQLModel):
     completed: bool = Field(default=False)
 
 class Todo(TodoBase, table=True):
+    __table_args__ = (
+        Index('idx_todo_user_id', 'user_id'),
+        Index('idx_todo_completed', 'completed'),
+        Index('idx_todo_created_at', 'created_at'),
+    )
+
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
     user_id: uuid.UUID = Field(foreign_key="user.id", nullable=False)
     created_at: datetime = Field(default_factory=datetime.utcnow)

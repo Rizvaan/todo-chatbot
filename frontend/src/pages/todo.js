@@ -6,6 +6,7 @@ import Layout from '../components/Layout';
 import TodoList from '../components/TodoList';
 import AddTodoForm from '../components/AddTodoForm';
 import EditTodoModal from '../components/EditTodoModal';
+import ChatInterface from '../components/ChatInterface';
 import ApiService from '../services/api';
 
 export default function TodoPage() {
@@ -140,24 +141,42 @@ export default function TodoPage() {
 
         {error && <div className="error-message mb-4">{error}</div>}
 
-        <div className="add-todo-form slide-in">
-          <AddTodoForm onAddTodo={handleAddTodo} />
+        <div className="flex flex-col lg:flex-row gap-6">
+          {/* Left column: Todo list */}
+          <div className="lg:w-1/2 w-full">
+            <div className="add-todo-form slide-in">
+              <AddTodoForm onAddTodo={handleAddTodo} />
+            </div>
+
+            <TodoList
+              todos={todos}
+              onToggle={toggleTodo}
+              onDelete={deleteTodo}
+              onEdit={handleEditTodo}
+            />
+
+            {editingTodo && (
+              <EditTodoModal
+                todo={editingTodo}
+                onSave={handleSaveEdit}
+                onCancel={handleCloseModal}
+              />
+            )}
+          </div>
+
+          {/* Right column: Chat interface */}
+          <div className="lg:w-1/2 w-full">
+            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 h-full flex flex-col">
+              <div className="mb-2">
+                <h3 className="text-lg font-semibold text-gray-800">AI Assistant</h3>
+                <p className="text-xs text-gray-600">Help with your tasks</p>
+              </div>
+              <div className="flex-1 min-h-[400px]">
+                <ChatInterface onTasksUpdated={fetchTodos} />
+              </div>
+            </div>
+          </div>
         </div>
-
-        <TodoList
-          todos={todos}
-          onToggle={toggleTodo}
-          onDelete={deleteTodo}
-          onEdit={handleEditTodo}
-        />
-
-        {editingTodo && (
-          <EditTodoModal
-            todo={editingTodo}
-            onSave={handleSaveEdit}
-            onCancel={handleCloseModal}
-          />
-        )}
       </div>
     </Layout>
   );

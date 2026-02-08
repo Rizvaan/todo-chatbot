@@ -1,5 +1,7 @@
 from .user import User, UserCreate, UserRead
 from .todo import Todo, TodoCreate, TodoRead, TodoUpdate
+from .conversation import Conversation, ConversationCreate, ConversationRead, ConversationUpdate
+from .message import Message, MessageCreate, MessageRead, MessageUpdate
 
 __all__ = [
     "User",
@@ -8,5 +10,13 @@ __all__ = [
     "Todo",
     "TodoCreate",
     "TodoRead",
-    "TodoUpdate"
+    "TodoUpdate",
+    "Conversation",
+    "ConversationCreate",
+    "ConversationRead",
+    "ConversationUpdate",
+    "Message",
+    "MessageCreate",
+    "MessageRead",
+    "MessageUpdate"
 ]

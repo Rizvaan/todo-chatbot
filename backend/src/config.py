@@ -11,8 +11,16 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30"))
 
     # App settings
-    APP_NAME: str = os.getenv("APP_NAME", "Phase II Todo API")
+    APP_NAME: str = os.getenv("APP_NAME", "AI-Powered Todo Chatbot")
     DEBUG: bool = os.getenv("DEBUG", "False").lower() == "true"
+
+    # AI/ML settings
+    OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
+    OPENAI_MODEL: str = os.getenv("OPENAI_MODEL", "gpt-4-turbo-preview")
+
+    # MCP Server settings
+    MCP_SERVER_HOST: str = os.getenv("MCP_SERVER_HOST", "localhost")
+    MCP_SERVER_PORT: int = int(os.getenv("MCP_SERVER_PORT", "8001"))
 
     class Config:
         env_file = ".env"

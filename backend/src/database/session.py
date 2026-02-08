@@ -12,3 +12,7 @@ engine = create_engine(settings.DATABASE_URL, echo=settings.DEBUG)
 def get_session() -> Generator[Session, None, None]:
     with Session(engine) as session:
         yield session
+
+def get_session_sync():
+    """Get a synchronous database session for use in synchronous contexts."""
+    return Session(engine)

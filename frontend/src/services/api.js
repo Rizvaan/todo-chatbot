@@ -204,6 +204,87 @@ class ApiService {
   async getTodo(id) {
     return this.request(`/todos/${id}`);
   }
+
+  // Chat methods
+  async sendMessage(userId, message, conversationId = null) {
+    try {
+      const response = await fetch(`${this.baseURL}/${userId}/chat`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...this.getAuthHeaders(),
+        },
+        body: JSON.stringify({
+          message: message,
+          conversation_id: conversationId
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.detail || `HTTP error! status: ${response.status}`);
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error('Chat API error:', error);
+      throw error;
+    }
+  }
+
+  async getUserConversations(userId) {
+    try {
+      const response = await fetch(`${this.baseURL}/${userId}/conversations`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          ...this.getAuthHeaders(),
+        },
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.detail || `HTTP error! status: ${response.status}`);
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error('Get conversations API error:', error);
+      throw error;
+    }
+  }
+
+  async getConversationMessages(userId, conversationId) {
+    try {
+      const response = await fetch(`${this.baseURL}/${userId}/conversations/${conversationId}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          ...this.getAuthHeaders(),
+        },
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.detail || `HTTP error! status: ${response.status}`);
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error('Get conversation messages API error:', error);
+      throw error;
+    }
+  }
+
+  // Helper method to get auth headers
+  getAuthHeaders() {
+    const headers = {};
+    const token = localStorage.getItem('auth_token');
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+    return headers;
+  }
 }
 
 export default new ApiService();
